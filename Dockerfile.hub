@@ -1,0 +1,34 @@
+# Plane Production Docker Image for Docker Hub
+FROM alpine:3.18
+
+# Install required packages
+RUN apk add --no-cache \
+    curl \
+    bash \
+    docker-cli \
+    docker-compose
+
+# Create directories
+RUN mkdir -p /app/plane-app
+
+# Set working directory
+WORKDIR /app/plane-app
+
+# Copy configuration files
+COPY docker-compose.production.yml ./
+COPY production.env ./plane.env
+COPY start-plane.sh ./
+COPY test-deployment.sh ./
+
+# Make scripts executable
+RUN chmod +x start-plane.sh test-deployment.sh
+
+# Expose ports
+EXPOSE 8082 4430
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
+    CMD curl -f http://localhost:8082/health || exit 1
+
+# Start command
+CMD ["./start-plane.sh"]
