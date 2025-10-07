@@ -101,57 +101,57 @@ services:
     networks:
       - plane-network
 
-  plane-worker:
-    image: artifacts.plane.so/makeplane/plane-backend:v1.0.0
-    container_name: plane-worker
-    restart: unless-stopped
-    environment:
-      - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@plane-db:5432/${POSTGRES_DB}
-      - REDIS_URL=redis://plane-redis:6379
-      - SECRET_KEY=${SECRET_KEY}
-      - WEB_URL=${WEB_URL}
-      - RABBITMQ_URL=amqp://${RABBITMQ_USER}:${RABBITMQ_PASSWORD}@plane-mq:5672
-      - MINIO_ENDPOINT=plane-minio:9000
-      - MINIO_ACCESS_KEY=${MINIO_ROOT_USER}
-      - MINIO_SECRET_KEY=${MINIO_ROOT_PASSWORD}
-    depends_on:
-      plane-db:
-        condition: service_healthy
-      plane-redis:
-        condition: service_healthy
-      plane-mq:
-        condition: service_healthy
-      plane-minio:
-        condition: service_healthy
-    networks:
-      - plane-network
-    command: ["./bin/docker-entrypoint.sh", "worker"]
+  # plane-worker:
+  #   image: artifacts.plane.so/makeplane/plane-backend:v1.0.0
+  #   container_name: plane-worker
+  #   restart: unless-stopped
+  #   environment:
+  #     - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@plane-db:5432/${POSTGRES_DB}
+  #     - REDIS_URL=redis://plane-redis:6379
+  #     - SECRET_KEY=${SECRET_KEY}
+  #     - WEB_URL=${WEB_URL}
+  #     - RABBITMQ_URL=amqp://${RABBITMQ_USER}:${RABBITMQ_PASSWORD}@plane-mq:5672
+  #     - MINIO_ENDPOINT=plane-minio:9000
+  #     - MINIO_ACCESS_KEY=${MINIO_ROOT_USER}
+  #     - MINIO_SECRET_KEY=${MINIO_ROOT_PASSWORD}
+  #   depends_on:
+  #     plane-db:
+  #       condition: service_healthy
+  #     plane-redis:
+  #       condition: service_healthy
+  #     plane-mq:
+  #       condition: service_healthy
+  #     plane-minio:
+  #       condition: service_healthy
+  #   networks:
+  #     - plane-network
+  #   command: ["./bin/docker-entrypoint.sh", "worker"]
 
-  plane-beat-worker:
-    image: artifacts.plane.so/makeplane/plane-backend:v1.0.0
-    container_name: plane-beat-worker
-    restart: unless-stopped
-    environment:
-      - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@plane-db:5432/${POSTGRES_DB}
-      - REDIS_URL=redis://plane-redis:6379
-      - SECRET_KEY=${SECRET_KEY}
-      - WEB_URL=${WEB_URL}
-      - RABBITMQ_URL=amqp://${RABBITMQ_USER}:${RABBITMQ_PASSWORD}@plane-mq:5672
-      - MINIO_ENDPOINT=plane-minio:9000
-      - MINIO_ACCESS_KEY=${MINIO_ROOT_USER}
-      - MINIO_SECRET_KEY=${MINIO_ROOT_PASSWORD}
-    depends_on:
-      plane-db:
-        condition: service_healthy
-      plane-redis:
-        condition: service_healthy
-      plane-mq:
-        condition: service_healthy
-      plane-minio:
-        condition: service_healthy
-    networks:
-      - plane-network
-    command: ["./bin/docker-entrypoint.sh", "beat-worker"]
+  # plane-beat-worker:
+  #   image: artifacts.plane.so/makeplane/plane-backend:v1.0.0
+  #   container_name: plane-beat-worker
+  #   restart: unless-stopped
+  #   environment:
+  #     - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@plane-db:5432/${POSTGRES_DB}
+  #     - REDIS_URL=redis://plane-redis:6379
+  #     - SECRET_KEY=${SECRET_KEY}
+  #     - WEB_URL=${WEB_URL}
+  #     - RABBITMQ_URL=amqp://${RABBITMQ_USER}:${RABBITMQ_PASSWORD}@plane-mq:5672
+  #     - MINIO_ENDPOINT=plane-minio:9000
+  #     - MINIO_ACCESS_KEY=${MINIO_ROOT_USER}
+  #     - MINIO_SECRET_KEY=${MINIO_ROOT_PASSWORD}
+  #   depends_on:
+  #     plane-db:
+  #       condition: service_healthy
+  #     plane-redis:
+  #       condition: service_healthy
+  #     plane-mq:
+  #       condition: service_healthy
+  #     plane-minio:
+  #       condition: service_healthy
+  #   networks:
+  #     - plane-network
+  #   command: ["./bin/docker-entrypoint.sh", "beat-worker"]
 
   plane-web:
     image: artifacts.plane.so/makeplane/plane-frontend:v1.0.0
